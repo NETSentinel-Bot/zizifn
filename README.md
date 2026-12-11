@@ -131,6 +131,25 @@ https://<your-github-username>.github.io/<repository-name>/
 
 <br/>
 
+## $${\color{#94A3B8}\Large Copy \space Paste \space Deployment}$$
+
+_No fork, no GitHub Actions and no secrets needed. A ready-to-deploy build of the Worker is published on the [worker-build release](https://github.com/NiREvil/zizifn/releases/tag/worker-build) — it is rebuilt twice a day from the latest `main`, each time with a fresh obfuscation seed._
+
+1. _Download `worker.js` from the [worker-build release](https://github.com/NiREvil/zizifn/releases/tag/worker-build)._
+2. _In the Cloudflare Dashboard, go to **Workers & Pages → Create → Worker**, pick a name and deploy the starter Worker._
+3. _Click **Edit code**, select everything in the editor, paste the whole `worker.js` file and click **Deploy**._
+4. _Open the Worker's **Settings → Variables and Secrets** and add a variable named `UUID` with your own [Version 4 UUID][1]._
+5. _Optionally also add `PROXYIP` (your own ProxyIP or hostname) and `WORKERNAME` (your Worker name). See [Runtime Variables](#color94a3b8large-runtime-space-variables)._
+6. _Open your panel at `https://<your-worker>.<your-subdomain>.workers.dev/<UUID>`._
+
+> [!IMPORTANT]
+> Always set your own `UUID` variable. Without it, the public default UUID is used and anyone can open your panel and use your Worker.
+
+> [!NOTE]
+> Always paste the release build, never the plain sources from this repository — Cloudflare can reject the unobfuscated code with error `1101` before the Worker even starts. To update later, download the fresh `worker.js` and paste it again; your variables stay untouched.
+
+<br/>
+
 ## $${\color{#94A3B8}\Large Accessing \space the \space Panel}$$
 
 After a deployment, open:
